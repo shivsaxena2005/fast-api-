@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            overflow: hidden;
+        }
+
+        /* Animated Background Circles */
+
+        .circle{
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .circle:nth-child(1){
+            width: 250px;
+            height: 250px;
+            top: -50px;
+            left: -50px;
+        }
+
+        .circle:nth-child(2){
+            width: 180px;
+            height: 180px;
+            bottom: -40px;
+            right: -40px;
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3){
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            left: 10%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float{
+            0%{
+                transform: translateY(0px);
+            }
+            50%{
+                transform: translateY(-20px);
+            }
+            100%{
+                transform: translateY(0px);
+            }
+        }
+
+        /* Main Card */
+
+        .container{
+            position: relative;
+            width: 400px;
+            padding: 40px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            z-index: 10;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1{
+            text-align: center;
+            color: white;
+            margin-bottom: 25px;
+            font-size: 32px;
+        }
+
+        .message{
+            text-align: center;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .input-box{
+            margin-bottom: 20px;
+        }
+
+        .input-box label{
+            display: block;
+            color: white;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .input-box input{
+            width: 100%;
+            padding: 14px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .input-box input::placeholder{
+            color: rgba(255,255,255,0.7);
+        }
+
+        .input-box input:focus{
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.02);
+            box-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .submit-btn{
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover{
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,114,255,0.4);
+        }
+
+        .submit-btn:active{
+            transform: scale(0.98);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <!-- Main Form -->
+    <div class="container">
+
+        <h1>Add Student</h1>
+
+        <p class="message">{{result}}</p>
+
+        <form action="/add" method="post">
+
+            <div class="input-box">
+                <label>Student ID</label>
+                <input type="number" name="id" placeholder="Enter Student ID" required>
+            </div>
+
+            <div class="input-box">
+                <label>Student Name</label>
+                <input type="text" name="name" placeholder="Enter Student Name" required>
+            </div>
+
+            <div class="input-box">
+                <label>Student Age</label>
+                <input type="number" name="age" placeholder="Enter Student Age" required>
+            </div>
+
+            <input type="submit" value="Add Student" class="submit-btn">
+
+        </form>
+
+    </div>
+
+</body>
+</html>

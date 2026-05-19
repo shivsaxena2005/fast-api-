@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Student</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            overflow: hidden;
+        }
+
+        /* Animated Background */
+
+        .circle{
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            animation: float 7s infinite ease-in-out;
+        }
+
+        .circle:nth-child(1){
+            width: 250px;
+            height: 250px;
+            top: -60px;
+            left: -60px;
+        }
+
+        .circle:nth-child(2){
+            width: 180px;
+            height: 180px;
+            bottom: -40px;
+            right: -40px;
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3){
+            width: 120px;
+            height: 120px;
+            bottom: 20%;
+            left: 10%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float{
+            0%{
+                transform: translateY(0px);
+            }
+            50%{
+                transform: translateY(-20px);
+            }
+            100%{
+                transform: translateY(0px);
+            }
+        }
+
+        /* Main Card */
+
+        .container{
+            position: relative;
+            width: 380px;
+            padding: 40px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.2);
+            z-index: 10;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1{
+            text-align: center;
+            color: white;
+            margin-bottom: 25px;
+            font-size: 32px;
+        }
+
+        .message{
+            text-align: center;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .input-box{
+            margin-bottom: 25px;
+        }
+
+        .input-box label{
+            display: block;
+            color: white;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .input-box input{
+            width: 100%;
+            padding: 14px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .input-box input::placeholder{
+            color: rgba(255,255,255,0.7);
+        }
+
+        .input-box input:focus{
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.02);
+            box-shadow: 0 0 12px rgba(255,255,255,0.25);
+        }
+
+        .submit-btn{
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover{
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,75,43,0.4);
+        }
+
+        .submit-btn:active{
+            transform: scale(0.98);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <!-- Main Card -->
+
+    <div class="container">
+
+        <h1>Delete Student</h1>
+
+        <p class="message">{{result}}</p>
+
+        <form action="/delete" method="post">
+
+            <div class="input-box">
+                <label>Student ID</label>
+                <input type="number" name="id" placeholder="Enter Student ID" required>
+            </div>
+
+            <input type="submit" name="submit" value="Delete Student" class="submit-btn">
+
+        </form>
+
+    </div>
+
+</body>
+</html>

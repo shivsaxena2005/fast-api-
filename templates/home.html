@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+
+        .circle{
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .circle:nth-child(1){
+            width: 250px;
+            height: 250px;
+            top: -60px;
+            left: -60px;
+        }
+
+        .circle:nth-child(2){
+            width: 180px;
+            height: 180px;
+            bottom: -40px;
+            right: -40px;
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3){
+            width: 120px;
+            height: 120px;
+            bottom: 15%;
+            left: 8%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float{
+            0%{
+                transform: translateY(0px);
+            }
+            50%{
+                transform: translateY(-20px);
+            }
+            100%{
+                transform: translateY(0px);
+            }
+        }
+
+        /* Main Card */
+
+        .container{
+            width: 420px;
+            padding: 40px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1{
+            text-align: center;
+            color: white;
+            margin-bottom: 10px;
+            font-size: 34px;
+        }
+
+        .subtitle{
+            text-align: center;
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .message{
+            text-align: center;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .input-box{
+            margin-bottom: 22px;
+        }
+
+        .input-box label{
+            display: block;
+            color: white;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .input-box input{
+            width: 100%;
+            padding: 14px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .input-box input::placeholder{
+            color: rgba(255,255,255,0.6);
+        }
+
+        .input-box input:focus{
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.02);
+            box-shadow: 0 0 12px rgba(255,255,255,0.25);
+        }
+
+        .login-btn{
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover{
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,114,255,0.4);
+        }
+
+        .login-btn:active{
+            transform: scale(0.98);
+        }
+
+        .register-section{
+            text-align: center;
+            margin-top: 25px;
+            color: white;
+            font-size: 15px;
+        }
+
+        .register-section a{
+            text-decoration: none;
+            color: #00c6ff;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .register-section a:hover{
+            color: #ffffff;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <!-- Login Card -->
+
+    <div class="container">
+
+        <h1>Welcome Back</h1>
+
+        <p class="subtitle">
+            Login to continue your journey
+        </p>
+
+        <p class="message">{{result}}</p>
+
+        <form action="/login" method="post">
+
+            <div class="input-box">
+                <label for="email">Email</label>
+                <input 
+                    type="text"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="input-box">
+                <label for="password">Password</label>
+                <input 
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="register-section">
+            Don't have an account?
+            <a href="http://localhost:8000/register">
+                Register
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

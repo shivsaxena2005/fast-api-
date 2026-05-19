@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Dashboard</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+
+        .circle{
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .circle:nth-child(1){
+            width: 260px;
+            height: 260px;
+            top: -60px;
+            left: -60px;
+        }
+
+        .circle:nth-child(2){
+            width: 180px;
+            height: 180px;
+            bottom: -40px;
+            right: -40px;
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3){
+            width: 120px;
+            height: 120px;
+            bottom: 20%;
+            left: 8%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float{
+            0%{
+                transform: translateY(0px);
+            }
+            50%{
+                transform: translateY(-20px);
+            }
+            100%{
+                transform: translateY(0px);
+            }
+        }
+
+        /* Dashboard Card */
+
+        .container{
+            width: 430px;
+            padding: 40px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1{
+            text-align: center;
+            color: white;
+            margin-bottom: 10px;
+            font-size: 36px;
+        }
+
+        .subtitle{
+            text-align: center;
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .message{
+            text-align: center;
+            color: #ff6b6b;
+            margin-bottom: 25px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        /* Menu Buttons */
+
+        .menu{
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .menu a{
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 14px;
+            text-align: center;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu a::before{
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.15);
+            transition: 0.4s;
+        }
+
+        .menu a:hover::before{
+            left: 100%;
+        }
+
+        .menu a:hover{
+            transform: translateY(-3px);
+        }
+
+        .delete-btn{
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+        }
+
+        .update-btn{
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            color: black !important;
+        }
+
+        .add-btn{
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+        }
+
+        .view-btn{
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+        }
+
+        /* Logout Button */
+
+        .logout-form{
+            margin-top: 28px;
+        }
+
+        .logout-btn{
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #232526, #414345);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover{
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+        }
+
+        .logout-btn:active{
+            transform: scale(0.98);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <!-- Dashboard -->
+
+    <div class="container">
+
+        <h1>Dashboard</h1>
+
+        <p class="subtitle">
+            Manage your student database efficiently
+        </p>
+
+        <p class="message">{{result}}</p>
+
+        <div class="menu">
+
+            <a 
+                href="http://localhost:8000/delete"
+                class="delete-btn"
+            >
+                Delete Data
+            </a>
+
+            <a 
+                href="http://localhost:8000/update"
+                class="update-btn"
+            >
+                Update Data
+            </a>
+
+            <a 
+                href="http://localhost:8000/add"
+                class="add-btn"
+            >
+                Add Data
+            </a>
+
+            <a 
+                href="http://localhost:8000/view_data"
+                class="view-btn"
+            >
+                View Data
+            </a>
+
+        </div>
+
+        <form action="/logout" method="post" class="logout-form">
+
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

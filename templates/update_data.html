@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Data</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+
+        .circle{
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .circle:nth-child(1){
+            width: 260px;
+            height: 260px;
+            top: -60px;
+            left: -60px;
+        }
+
+        .circle:nth-child(2){
+            width: 180px;
+            height: 180px;
+            bottom: -40px;
+            right: -40px;
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3){
+            width: 120px;
+            height: 120px;
+            bottom: 15%;
+            left: 8%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float{
+            0%{
+                transform: translateY(0px);
+            }
+            50%{
+                transform: translateY(-20px);
+            }
+            100%{
+                transform: translateY(0px);
+            }
+        }
+
+        /* Update Card */
+
+        .container{
+            width: 430px;
+            padding: 40px;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1{
+            text-align: center;
+            color: white;
+            margin-bottom: 10px;
+            font-size: 34px;
+        }
+
+        .subtitle{
+            text-align: center;
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .message{
+            text-align: center;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .input-box{
+            margin-bottom: 22px;
+        }
+
+        .input-box label{
+            display: block;
+            color: white;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .input-box input{
+            width: 100%;
+            padding: 14px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .input-box input::placeholder{
+            color: rgba(255,255,255,0.65);
+        }
+
+        .input-box input:focus{
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.02);
+            box-shadow: 0 0 12px rgba(255,255,255,0.25);
+        }
+
+        .update-btn{
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            color: black;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .update-btn:hover{
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,210,0,0.35);
+        }
+
+        .update-btn:active{
+            transform: scale(0.98);
+        }
+
+        .bottom-text{
+            margin-top: 22px;
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <!-- Update Form -->
+
+    <div class="container">
+
+        <h1>Update Data</h1>
+
+        <p class="subtitle">
+            Modify student information dynamically
+        </p>
+
+        <p class="message">{{result}}</p>
+
+        <form action="/update" method="post">
+
+            <div class="input-box">
+
+                <label>Student ID</label>
+
+                <input 
+                    type="number"
+                    name="id"
+                    placeholder="Enter Student ID"
+                    required
+                >
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Student Name</label>
+
+                <input 
+                    type="text"
+                    name="name"
+                    placeholder="Enter Updated Name"
+                    required
+                >
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Student Age</label>
+
+                <input 
+                    type="number"
+                    name="age"
+                    placeholder="Enter Updated Age"
+                    required
+                >
+
+            </div>
+
+            <input 
+                type="submit"
+                name="submit"
+                value="Update Data"
+                class="update-btn"
+            >
+
+        </form>
+
+        <div class="bottom-text">
+            Fast • Smooth • Interactive Experience
+        </div>
+
+    </div>
+
+</body>
+</html>
